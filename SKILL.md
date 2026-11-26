@@ -17,7 +17,20 @@ description: >-
 
 ---
 
-## 第一协作铁律：一次只问 1 个问题 + 阶段确认满不满意
+## 首次安装 / 被问到“这是什么”时的自动开场（极简一句即装即用）
+
+当用户用极简的一句话请你安装本 Skill（例如：`帮我安装这个 Skill：https://github.com/Benson9167/benson-video-for-others`，若未装 `git` 则自动下载 ZIP 解压到全局 skills 目录），或在安装后问“这个能干嘛 / 怎么用”时，**必须按以下 3 步开场**：
+
+1. **先体检环境**：立刻运行 `python scripts/check_env.py`，直接告诉用户当前环境是否就绪、缺啥怎么一键补装。
+2. **用大白话做 30 秒自我介绍**（不必让用户事先看长文档）：
+   - **能做全流程**：支持找素材、写口播稿、配音/真人录音精修、4:3/16:9 渲染加 30fps 进度条、避让点赞区的多比例封面，以及抖音/B 站多号隔离上传（默认先存草稿防误发）；
+   - **帮用户省掉脏活累活**：手头缺画面能去网上扒公开素材，长录屏/不太流畅的毛坯原片不用自己预剪直接交过来，真人录音也不用自己剪废词和气口；
+   - **随时把控质量与提建议**：缺高清对口镜头或问题语音时我会主动列清单请他补录；用着哪里不顺手或想加自定义功能，随时跟我说一句 **“帮我记下反馈给作者”**，就能直接吐出脱敏反馈单与提交链接发给作者。
+3. **直接进入引导**：介绍完立刻从 **Checkpoint 0** 开始，**一次只问 1 个问题**带他跑第一条视频。
+
+---
+
+## 第一协作铁律：一次只问 1 个问题 + 阶段确认满不满意 + 主动叫补录
 
 其他创作者不像原作者那样已经写死了游戏品类、画幅偏好或平台约束。**每次执行都必须遵守以下 4 条规则（完整话术库见 [references/interactive-checkpoints.md](./references/interactive-checkpoints.md)）**：
 
@@ -31,7 +44,10 @@ description: >-
    - **能上网扒公开参考素材**：手头画面不够时，你可以直接去网上（如 B 站）检索并下载公开参考素材、自动生成带时间戳选镜图；
    - **原片不用自己提前剪得太细**：就算录屏很长、中间卡顿不够流畅或带着原声/水印/原字幕，直接把原始视频交给你即可——你会自动挑顺畅片段、剥离原声、裁水印并用局部模糊清理硬字幕；
    - **真人录音不用自己剪废词和气口**：创作者照素文案直接录就行，念错、卡壳、喘气或同一句重复试念都不用停录——把原始长录音直接交给你，你会自动识别并只保留最流畅的一遍、剪净废词和长停顿，把气口收紧到紧凑短视频节奏；
-   - **后期和双平台分发全接管**：自动混音到 `-11.5 ~ -12.0 LUFS`、做三比例封面、多号隔离上传并默认先存草稿。
+   - **后期和双平台分发全接管**：自动混音到 `-11.5 ~ -12.0 LUFS`、做多比例封面、多号隔离上传并默认先存草稿。
+6. **宁缺毋滥，该叫用户补录的素材/音频一定要主动叫他补录（防成片质量打折）**：
+   - **画面补录**：虽然能上网扒公开素材也能清理毛坯原片，但**绝不为了省事把糊图、掉帧卡顿、去不净的正中大水印、或“声音和画面根本对不上”的镜头硬塞进成片**；发现关键镜头质量不达标时，主动列一份精简的 **3–8 秒画面补录清单**（写明哪一句缺什么画面、补录后成片好在哪里），先请用户补录或确认替代方案；
+   - **音频补录**：亲耳听检发现明显错读、机械僵硬或情绪断层时，同样不糊弄放行，主动列出精准到句子的补录清单请用户重念那 1–2 句。
 
 ---
 
@@ -44,36 +60,36 @@ description: >-
    ```bash
    python scripts/check_env.py
    ```
-   缺什么直接按终端输出的当前系统命令提示安装。
+   缺什么直接按终端输出的当前系统命令提示安装。标准单期工程目录与可选开源扩展工具地图见 [references/tool-ecosystem.md](./references/tool-ecosystem.md)。
 
-### Step 1 · 素材确认与文案满意度闸门
-1. **单独问素材来源**：手头已有录屏/素材，还是需要用 [scripts/fetch_bili_media.py](./scripts/fetch_bili_media.py) 从 B 站检索公开参考片段并生成 `sheets/videos_sheet.jpg`？
-2. 写出 **45–65 秒**口播稿与纯净 **素文案**（`voice_script_plain.txt`，按标点断行、去括号标题）。
+### Step 1 · 素材确认、补录把关与文案满意度闸门
+1. **单独问素材来源**：手头已有录屏/素材，还是需要用 [scripts/fetch_bili_media.py](./scripts/fetch_bili_media.py) 从 B 站检索公开参考片段并生成 `sheets/videos_sheet.jpg`？（发现关键镜头仍缺清晰对口画面时，主动给出 **3–8 秒补录清单**）
+2. 参照 [references/script-templates-and-hooks.md](./references/script-templates-and-hooks.md) 的 **5 大爆款文案骨架与陈述式标题规范**，写出 **45–65 秒**口播稿与纯净 **素文案**（`voice_script_plain.txt`，按标点断行、顿号不断行、去括号标题）。
 3. **【满意度闸门】**：展示完整口播稿，**单独询问**：「这一版文案的开头钩子、节奏和口径你满意吗？有没有想改、想删或补充的地方？」
 
 ### Step 2 · 配音选择 + 亲耳听检 + 4 选 1 满意度闸门
-详规见 [references/audio-and-voice.md](./references/audio-and-voice.md)，工具见 [scripts/voice_pipeline.py](./scripts/voice_pipeline.py)：
+详规见 [references/audio-and-voice.md](./references/audio-and-voice.md) 与 [references/script-templates-and-hooks.md](./references/script-templates-and-hooks.md)（无缝 SRT 与剪映交接），工具见 [scripts/voice_pipeline.py](./scripts/voice_pipeline.py)：
 1. **逐题问清**：先问配音方式（推荐零门槛 `edge-tts` / 真人录音 `human_tighten` 紧剪 / 可选豆包 `seed_audio` 仅走环境变量密钥 / 可选本地 `voicestudio`）→ 再问 BGM 风格（轻快纯音乐 / 科技 / 高燃 / 无 BGM / 本地音频）。
-2. **【强红线】亲耳听检**：生成或精修 WAV 后，**必须用 `read_file` 亲耳逐段听检**，严禁只凭转写文字放行。
+2. **【强红线】亲耳听检**：生成或精修 WAV 后，**必须用 `read_file` 亲耳逐段听检**，严禁只凭转写文字放行；听出严重瑕疵句时主动列出重读补录清单。
 3. **【满意度闸门】**：汇报真实听感，**单独询问**是否满意（A. 满意进剪辑 / B. 局部重配瑕疵句 / C. 列重读清单补录 / D. 整篇换真声）。
 
 ### Step 3 · 版式询问 + 单帧效果图 + 素材清理与渲染母带
-详规见 [references/layout-and-visuals.md](./references/layout-and-visuals.md) 与 [references/clip-cleanup-and-qa.md](./references/clip-cleanup-and-qa.md)：
-1. **逐题问清渲染偏好（未保存时）**：先问版式（推荐 `16x9_full` 移动小屏大字 / `4x3_card` 纯公告卡）→ 再问是否加 30fps 连续进度条及位置（推荐画面外独立底条 `separate_bottom`，0% 遮挡原画面）。
+详规见 [references/layout-and-visuals.md](./references/layout-and-visuals.md)、[references/editing-and-motion-recipes.md](./references/editing-and-motion-recipes.md) 与 [references/clip-cleanup-and-qa.md](./references/clip-cleanup-and-qa.md)：
+1. **逐题问清渲染偏好（未保存时）**：先问版式（推荐 `16x9_full` 移动小屏大字 / `4x3_card` 省流公告卡，卡片可用 [scripts/make_card_overlays.py](./scripts/make_card_overlays.py) + [examples/project_4x3_card.example.json](./examples/project_4x3_card.example.json) 生成三模块贴片）→ 再问是否加 30fps 连续进度条及位置（推荐画面外独立底条 `separate_bottom`，0% 遮挡原画面）。
 2. **首次/改版单帧效果图闸门**：先出 2–3 张单帧效果图，**单独询问**满意哪一版或需要微调哪处再全片渲染。
-3. **素材清理（按需）**：用 [scripts/prep_clips.py](./scripts/prep_clips.py) 剥离原声（`-an`）、裁切角落水印或模糊第三方硬字幕（支持 `--badge-text` 自定义角标）。
+3. **素材清理（按需）**：用 [scripts/prep_clips.py](./scripts/prep_clips.py) 剥离原声（`-an`）、裁切角落水印或模糊第三方硬字幕（支持 `--badge-text` 自定义角标）；若某镜怎么修都糊或错位，宁可提示用户补录 3–5 秒也不硬上糊片。
 4. **执行渲染 & 成片满意度闸门**：
    ```bash
    python scripts/render_video.py --config path/to/project.json --dry-run
    python scripts/render_video.py --config path/to/project.json
    ```
-   用 `read_file` 核验 12 帧 `inspection_sheet.jpg` 与实测响度（`-11.5 ~ -12.0 LUFS` / `-1.0 dBTP`）后，**单独询问**：「这一版成片画面、字幕节奏和声音整体你满意吗？有没有想换镜头或微调的地方？」
+   若渲染后**只想换 BGM 或微调配乐音量**，直接用 [scripts/swap_audio.py](./scripts/swap_audio.py) 走 `-c:v copy` **5 秒无损直封**（无需重编码画面）。用 `read_file` 核验 12 帧 `inspection_sheet.jpg` 与实测响度（`-11.5 ~ -12.0 LUFS` / `-1.0 dBTP`）后，**单独询问**：「这一版成片画面、字幕节奏和声音整体你满意吗？有没有想换镜头或微调的地方？」
 
-### Step 4 · 多主题三比例封面与预览满意度闸门
+### Step 4 · 多主题多比例封面与预览满意度闸门
 工具见 [scripts/make_covers.py](./scripts/make_covers.py)：
-1. **单独询问封面主题与角标**：选 `electric_blue` / `crimson_dark` / `emerald_fresh` / `violet_tech`，以及是否显示左上贴纸和右上标签（留空即隐藏）。
-2. 一次无裁切生成 `cover_16x9.jpg`、`cover_4x3.jpg`、`cover_3x4.jpg` 与 `covers_preview.jpg`，自己先用 `read_file` 检查一遍再给用户看。
-3. **【满意度闸门】**：**单独询问**：「这版三比例封面（尤其是 3:4 竖封构图位置）和主标文案你满意吗？」
+1. **单独询问封面主题与角标**：选 `electric_blue` / `crimson_dark` / `emerald_fresh` / `violet_tech`，以及是否显示左上贴纸和右上标签（留空即隐藏）；封面大字优先使用陈述式标题，需额外出 `9:16` 竖屏满屏封面时加 `--include-9x16`。
+2. 一次无裁切生成 `cover_16x9.jpg`、`cover_4x3.jpg`、`cover_3x4.jpg`（及可选 `cover_9x16.jpg`）与 `covers_preview.jpg`，自己先用 `read_file` 检查一遍（确认左下角点赞/播放与右下角时长避让区零遮挡）再给用户看。
+3. **【满意度闸门】**：**单独询问**：「这版多比例封面（尤其是 3:4 竖封构图位置）和主标文案你满意吗？」
 
 ### Step 5 · 多号隔离上传与随机错峰发布授权
 详规见 [references/multi-account-isolation.md](./references/multi-account-isolation.md)、[references/douyin-tags-and-game-handle.md](./references/douyin-tags-and-game-handle.md)、[references/dual-ratio-cover-upload.md](./references/dual-ratio-cover-upload.md)：
