@@ -1,19 +1,34 @@
 # Benson Video for Others
 
-> **跨平台（Windows / macOS / Linux）、跨品类**的通用短视频端到端生产与抖音/B 站多账号隔离自动发布工具 & AI Agent Skill。
+> **跨平台（Windows / macOS / Linux）、跨品类、一问一答交互引导**的通用短视频端到端生产与抖音/B 站多账号隔离自动发布工具 & AI Agent Skill。
 >
-> 专为**其他电脑与任意领域创作者**设计：零硬编码个人路径、支持 4 套封面主题与非游戏品类、一键环境体检、开箱即用的 `edge-tts` / 真人录音紧剪，以及自动探测本机浏览器（Chrome / Edge / Chromium）。
+> 专为**其他电脑与任意领域创作者**设计：不强行假定你的品类或模板，全程按**「一次只问 1 个清晰问题 + 关键节点确认满不满意」**推进，把零门槛 `edge-tts`、真人录音紧剪、一键环境体检与自动浏览器探测开箱打包在一起。
 
 ```text
- [0. 环境体检]        [1. 找材/写稿]       [2. 配音/紧剪]          [3. 素材清理]
-  check_env    ──▶  fetch_bili_media  ──▶  voice_pipeline    ──▶   prep_clips
- (缺啥提示装啥)      + 素文案导出          (edge-tts/真人紧剪)     (去原声/裁切/模糊)
-                                                                         │
- [6. 多号隔离发布]    [5. 多主题三封面]    [4. 精剪渲染与母带]           │
-  publisher/*   ◀──   make_covers    ◀──   render_video       ◀──────────┘
- (4:3+3:4+16:9        (4套配色主题         (16:9/4:3 + 30fps进度条
-  默认存草稿+错峰)      + 16:9/4:3/3:4)      + -11.7 LUFS母带)
+ [0. 逐题访谈 & 体检]     [1. 找材/写稿]       [2. 配音/紧剪]          [3. 素材清理]
+  check_env + 问清需求 ──▶  fetch_bili_media ──▶  voice_pipeline    ──▶   prep_clips
+  (一次1题 + 缺啥装啥)     (★问文案满不满意)     (★听检后问满不满意)    (去原声/裁切/模糊)
+                                                                               │
+ [6. 多号隔离发布]        [5. 多主题三封面]     [4. 精剪渲染与母带]             │
+  publisher/*        ◀──   make_covers    ◀──   render_video       ◀───────────┘
+ (★核对草稿后再授权发      (★看预览图问满不满意   (★看单帧&12帧图问满不满意
+  + 可选游戏手柄+错峰)      + 4套配色主题)        + 30fps进度条 + -11.7 LUFS)
 ```
+
+---
+
+## 专为新创作者设计的「一问一答、步步确认」引导体验
+
+很多通用工具默认参数太多、或者一次性甩出一整页问卷让人无从下手。本 Skill 内置了完整的阶段交互规范（详见 [references/interactive-checkpoints.md](references/interactive-checkpoints.md)）：
+
+1. **一次只问 1 个问题**：绝不把 4、5 个配置问题堆在一起甩给你；按顺序一次问清 1 件事，每题都带通俗选项和**（推荐）**默认答案。
+2. **每做完一环必问「这一版你满意吗？」**：文案写完问、配音听检完问、单帧效果图出完问、初剪成片出完问、封面出完问、草稿传完问——满意再往下走，不满意随时局部返修。
+3. **支持保存个人偏好档案**：第一次聊完可顺手把你的习惯保存为本机 `config/creator_profile.json`（参考 [config/creator_profile.example.json](config/creator_profile.example.json)，已 `.gitignore`），从第 2 条视频开始直接沿用，只确认变化项和阶段满意度。
+
+### 不用自己提前折腾：这些脏活累活直接甩给 AI
+- **缺画面？直接上网扒**：没攒够素材也没关系，AI 可直接检索并拉取 B 站公开参考素材，拼出带时间戳的选镜图给你挑。
+- **原片乱/不够流畅？免预剪直接交过来**：不用自己提前粗剪、去杂音或修水印，哪怕是未修剪的长录屏或不太连贯的片段，AI 会自动挑好镜头、剥离原声（`-an`）、裁水印并模糊原硬字幕。
+- **录音卡壳有废词？不用自己剪气口**：真人照着素文案一口气录完就行，念错或重复试念也不用停录重开——把原始录音直接交出来，AI 会自动删掉废词/卡壳、只留最流畅的一遍并把停顿压紧到紧凑节奏。
 
 ---
 
@@ -36,7 +51,7 @@ python scripts/check_env.py
 
 > **Windows 中文输出防乱码提示**：建议运行命令时加上 `python -X utf8 ...`（macOS / Linux 直接 `python3 ...` 即可）。
 
-### 第 2 步：独立运行任意环节（也可整套串联）
+### 第 2 步：独立运行任意环节（也可让 Agent 全程一问一答带你走）
 
 | 想要做的事 | 一键命令 | 说明 |
 |---|---|---|
@@ -53,25 +68,9 @@ python scripts/check_env.py
 
 ## 作为 AI Agent Skill 使用
 
-把本项目整个目录放进你使用的 Agent Skills 目录即可自动识别：
+把本项目整个目录放进你使用的 Agent Skills 目录即可自动识别，Agent 会自动按 **「一次只问 1 题 + 阶段问满不满意」** 的方式带你完成全流程：
 - **Antigravity（全局）**：`~/.gemini/config/skills/benson-video-for-others/`
 - **项目级 Workspace**：`<your-project>/.agents/skills/benson-video-for-others/`
-
----
-
-## 核心特性对比与通用化设计
-
-1. **零设备路径锁死**：
-   - 自动从系统 `PATH` 或 `FFMPEG_BIN` / `FFPROBE_BIN` 发现 FFmpeg；
-   - 按 Windows / macOS / Linux 自动切换字幕默认字体（`Microsoft YaHei` / `PingFang SC` / `Noto Sans CJK SC`）；
-   - 浏览器开启 `browser_channel: "auto"` 时，自动按 `Chrome → Edge → Playwright Chromium` 顺序探测回退，陌生电脑不装 Chrome 也能跑封面生成和自动发布。
-2. **品类无关（游戏/泛知识/测评/教程都能用）**：
-   - 抖音 `游戏手柄` 挂载默认关闭（`enable_game_handle: false`），游戏类创作者可在任务单里设为 `true` 或命令行传 `--game-handle on`；
-   - 封面内置 `electric_blue`（电光蓝快讯）、`crimson_dark`（暗红高燃）、`emerald_fresh`（翠绿清新教程）、`violet_tech`（紫调科技感）四套主题。
-3. **完整的工程级细节保留**：
-   - 静态图渲染坚持 OpenCV 亚像素浮点 `warpAffine` 缩放，彻底消除 FFmpeg `zoompan` 1px 抖动；
-   - 4 模式 30fps 连续推进章节进度条（推荐 `separate_bottom` 对原画面 0% 遮挡）；
-   - 抖音 + B 站双比例封面精准上传、游戏手柄红字拆分 DOM 兼容与三重同行校验、草稿重开必重挂手柄防坑、以及随机分钟级错峰批发。
 
 ---
 
@@ -79,13 +78,14 @@ python scripts/check_env.py
 
 ```text
 benson-video-for-others/
-├── SKILL.md                               # AI Agent Skill 入口指令
+├── SKILL.md                               # AI Agent Skill 入口指令（含一次一题与满意度闸门）
 ├── README.md                              # 跨平台使用与快速上手指南
 ├── LICENSE                                # MIT License
 ├── requirements.txt                       # Python 核心与可选依赖
-├── .gitignore                             # 自动忽略 profiles/、accounts.json、媒体与日志
+├── .gitignore                             # 自动忽略 profiles/、accounts.json、creator_profile.json 等
 ├── config/
-│   └── accounts.example.json              # 多账号隔离 Profile 注册模板
+│   ├── accounts.example.json              # 多账号隔离 Profile 注册模板
+│   └── creator_profile.example.json       # 创作者首次访谈偏好档案模板
 ├── examples/
 │   ├── project.example.json               # 16:9 渲染工程模板
 │   ├── clips_spec.example.json            # 素材清理与局部模糊批量模板
@@ -93,6 +93,7 @@ benson-video-for-others/
 │   ├── publish_job.example.json           # 双平台发布任务模板
 │   └── batch_jobs.example.json            # 随机错峰批发清单模板
 ├── references/
+│   ├── interactive-checkpoints.md         # 7个节点「一次只问1题」与满意度确认话术库
 │   ├── layout-and-visuals.md              # 双版式、小屏大字、进度条与多主题封面规范
 │   ├── audio-and-voice.md                 # 配音选型、真人紧剪、听检闸门与响度混音配方
 │   ├── clip-cleanup-and-qa.md             # 素材清理、局部模糊与出片验收清单
@@ -122,6 +123,6 @@ benson-video-for-others/
 
 ## 安全与隐私声明
 
-- **本地会话目录与账号配置不入库**：`profiles/` 与 `config/accounts.json` 均已写入 `.gitignore`，切勿把真实浏览器登录态上传到任何仓库。
+- **本地会话与个人偏好不入库**：`profiles/`、`config/accounts.json` 与 `config/creator_profile.json` 均已写入 `.gitignore`，切勿把真实登录态上传到任何仓库。
 - **云端密钥不写盘**：若启用豆包语音克隆，API Key 仅通过临时环境变量传入。
 - **默认存草稿防误发**：所有上传脚本默认 `mode="draft"`，只有显式同时传入 `--mode publish --confirm-publish` 时才会点击最终发布按钮。

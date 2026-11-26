@@ -1,6 +1,7 @@
 # Sensitive local browser profiles & real account mappings
 profiles/
 config/accounts.json
+config/creator_profile.json
 *.cmd
 *.sh
 !examples/*.example.cmd

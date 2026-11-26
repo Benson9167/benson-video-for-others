@@ -1,0 +1,39 @@
+{
+  "_comment": "首次上手逐题访谈后可复制为 config/creator_profile.json（已加入 .gitignore，仅保存在本机），后续开新视频直接沿用已确认偏好，只问变化项与阶段满意度。",
+  "creator_niche": "game_or_general",
+  "target_platforms": ["douyin", "bilibili"],
+  "multi_account_enabled": false,
+  "default_account": "account_1",
+  "workflow_scope": "full_pipeline",
+  "voice_preferences": {
+    "mode": "edgetts",
+    "edge_voice": "zh-CN-YunjianNeural",
+    "bgm_style": "upbeat_instrumental",
+    "bgm_path": ""
+  },
+  "visual_preferences": {
+    "layout": "16x9_full",
+    "chapter_bar_enabled": true,
+    "chapter_bar_placement": "separate_bottom",
+    "subtitle_font_size": 78,
+    "keep_left_hud": true
+  },
+  "cover_preferences": {
+    "theme": "electric_blue",
+    "show_spark_tag": true,
+    "default_spark_tag": "1分钟省流",
+    "show_corner_tag": true,
+    "default_corner_tag": ""
+  },
+  "publish_preferences": {
+    "enable_game_handle": false,
+    "game_keyword": "",
+    "expected_game_title": "",
+    "game_match_substring": "",
+    "mandatory_topics": [],
+    "blocked_keywords": [],
+    "min_duration_sec": 20,
+    "default_mode": "draft",
+    "stagger_delay_sec": [180, 540]
+  }
+}
