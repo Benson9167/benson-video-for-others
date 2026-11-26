@@ -63,6 +63,20 @@ python scripts/check_env.py
 | **5. 生成三比例封面** | `python scripts/make_covers.py --out-dir outputs/ep01/covers --hero hero.jpg --theme electric_blue --spark "1分钟省流" --corner-tag "科技科普" --title "核心结论!" --pill "亮点拆解" --sub "完整实测对比"` | 4 套主题可选，留空 `--spark ""` / `--corner-tag ""` 自动隐藏角标 |
 | **6. 双平台隔离账号扫码** | `python scripts/publisher/login_account.py --account account_1 --auto-wait` | 先复制 `config/accounts.example.json` 为 `config/accounts.json` |
 | **7. 双平台上传（默认存草稿）** | `python scripts/publisher/publish_dual.py examples/publish_job.example.json --dry-run` | 正式发布需显式加 `--mode publish --confirm-publish`；多条用 `stagger_publish.py` 错峰 |
+| **8. 一句话反馈给作者** | `python scripts/export_feedback.py --summary "你的修改或客制化建议"` | 生成可复制脱敏反馈单 + 一键 GitHub Issue 预填链接 |
+
+---
+
+## 反馈不满意之处 / 一句话提交客制化建议给作者
+
+如果你用下来觉得某个环节不够顺手、有地方不满意，或者想做你自己的客制化改造，有 **3 种方式**直接把需求给到作者：
+
+1. **在对话里直接跟 AI 说一句话**（最省事）：比如「*我觉得字幕偏大了想默认改成 64px，帮我记下反馈给作者*」，AI 会按需改你本机设置，并自动调用 `scripts/export_feedback.py` 输出一份**不含任何账号/隐私路径的脱敏反馈卡片 + 一键 GitHub Issue 链接**，复制发给 Benson 即可。
+2. **命令行一键生成**：
+   ```bash
+   python scripts/export_feedback.py --summary "希望封面增加竖屏9:16比例选项" --stage cover --kind custom
+   ```
+3. **直接在 GitHub 提交**：前往本仓库 [Issues 页面](https://github.com/Benson9167/benson-video-for-others/issues/new?template=skill_feedback.md) 使用内置模板提交。
 
 ---
 
@@ -78,6 +92,9 @@ python scripts/check_env.py
 
 ```text
 benson-video-for-others/
+├── .github/
+│   └── ISSUE_TEMPLATE/
+│       └── skill_feedback.md              # GitHub 一键反馈与客制化需求模板
 ├── SKILL.md                               # AI Agent Skill 入口指令（含一次一题与满意度闸门）
 ├── README.md                              # 跨平台使用与快速上手指南
 ├── LICENSE                                # MIT License
@@ -103,6 +120,7 @@ benson-video-for-others/
 └── scripts/
     ├── __init__.py
     ├── check_env.py                       # 一键跨平台环境体检脚本
+    ├── export_feedback.py                 # 一句话生成脱敏反馈单与预填 Issue 链接
     ├── media_utils.py                     # FFmpeg/字体/浏览器跨平台探测工具
     ├── fetch_bili_media.py                # B站视频/封面抓取与选镜拼图
     ├── voice_pipeline.py                  # 配音生成 / 真人紧剪 / 词级对齐

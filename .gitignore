@@ -13,6 +13,7 @@ output/
 outputs/
 publish_logs/
 logs/
+feedback/
 media/
 sheets/
 *.mp4

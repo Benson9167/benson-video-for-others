@@ -83,3 +83,7 @@ description: >-
    ```
 2. **逐题确认发布细节**：先确认目标账号、平台与标题/简介/话题（如有游戏手柄需求，单独确认游戏全称并提示草稿重开必重挂）→ 再问先存草稿复核（推荐）还是直接发布。
 3. 默认 `--mode draft` 传完草稿并截取核验图后，**单独询问**：「草稿和截屏核对满意吗？回复明确授权后我再执行正式发布（多条支持 [stagger_publish.py](./scripts/publisher/stagger_publish.py) 随机分钟错峰）。」
+
+### Step 6 · Skill 体验复盘与「一句话反馈给作者」出口
+- **完工轻问 1 题**：跑完一条视频后，按 [references/interactive-checkpoints.md](./references/interactive-checkpoints.md) 的 **Checkpoint 7** 单独轻问一句：「对这套 Skill 本身的流程或默认效果，有没有觉得不够顺手、想客制化改的地方？」
+- **随时一句话触发**：无论在哪个阶段，只要用户用**一句话**提出对 Skill 的不满或客制化改造建议，立刻运行 [scripts/export_feedback.py](./scripts/export_feedback.py)（自动脱敏，绝不带本地路径、账号或登录态），把**可直接复制发给作者 Benson 的标准反馈卡片 + 一键预填 GitHub Issue 链接**直接给到用户，并按需同步更新他本机的 `config/creator_profile.json`。
