@@ -1,0 +1,38 @@
+{
+  "job_id": "ep01_demo_release",
+  "account": "account_1",
+  "video_path": "outputs/ep_demo/demo_fastcut_16x9.mp4",
+  "log_dir": "outputs/ep_demo/publish_logs",
+  "douyin": {
+    "title": "1分钟看懂核心亮点，新手必看",
+    "desc": "一分钟讲清核心要点与实用细节，建议收藏。",
+    "topics": [
+      "#干货分享",
+      "#实用技巧",
+      "#效率工具",
+      "#新手指南"
+    ],
+    "cover_4x3": "outputs/ep_demo/covers/cover_4x3.jpg",
+    "cover_3x4": "outputs/ep_demo/covers/cover_3x4.jpg",
+    "enable_game_handle": false,
+    "game_keyword": "",
+    "expected_game_title": "",
+    "game_match_substring": "",
+    "reuse_existing_draft": false
+  },
+  "bilibili": {
+    "title": "【1分钟省流】核心亮点实测与实用规划指南",
+    "desc": "一分钟讲清核心要点与实用细节，建议收藏。",
+    "main_topic": "#干货分享",
+    "topic_fallback_keywords": ["实用技巧"],
+    "tags": [
+      "干货分享",
+      "实用技巧",
+      "新手指南",
+      "效率提升"
+    ],
+    "cover_16x9": "outputs/ep_demo/covers/cover_16x9.jpg",
+    "cover_4x3": "outputs/ep_demo/covers/cover_4x3.jpg",
+    "declaration": ""
+  }
+}

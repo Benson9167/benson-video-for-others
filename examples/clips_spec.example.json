@@ -1,0 +1,23 @@
+[
+  {
+    "id": "c01_crop_watermark",
+    "src": "media/raw_clip_01.mp4",
+    "out": "work/ep_demo/clips/c01_crop_watermark.mp4",
+    "ss": 10.0,
+    "dur": 3.5,
+    "crop_vf": "crop=iw*0.87:ih*0.87:0:ih*0.13",
+    "blur_rects": [
+      [180, 910, 1560, 120, 18]
+    ],
+    "badge_text": ""
+  },
+  {
+    "id": "c02_clean_with_badge",
+    "src": "media/raw_clip_02.mkv",
+    "out": "work/ep_demo/clips/c02_clean_with_badge.mp4",
+    "ss": 4.0,
+    "dur": 3.0,
+    "blur_rects": [],
+    "badge_text": "演示画面"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "browser_channel": "auto",
+  "profiles_root": "profiles",
+  "accounts": {
+    "account_1": {
+      "account_id": "creator_01",
+      "douyin_nickname": "示例账号1",
+      "bilibili_nickname": "示例B站号1",
+      "profile_dir": "profiles/account_1",
+      "platforms": ["douyin", "bilibili"],
+      "notes": "复制本文件为 config/accounts.json 后填入你的账号；browser_channel=auto 会自动探测 Chrome / Edge / Playwright Chromium。"
+    },
+    "account_2": {
+      "account_id": "creator_02",
+      "douyin_nickname": "示例账号2",
+      "bilibili_nickname": "示例B站号2",
+      "profile_dir": "profiles/account_2",
+      "platforms": ["douyin", "bilibili"],
+      "notes": "每个账号独占独立 user_data_dir，互不串号。"
+    }
+  }
+}
